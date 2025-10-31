@@ -1,0 +1,2 @@
+../Core/Src/main.c:94:8:UART4_Process	16	static
+../Core/Src/main.c:142:5:main	24	static,ignoring_inline_asm

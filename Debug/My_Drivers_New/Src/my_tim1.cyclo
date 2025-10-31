@@ -1,0 +1,5 @@
+../My_Drivers_New/Src/my_tim1.c:21:6:Encoder_TIM1_Init	1
+../My_Drivers_New/Src/my_tim1.c:71:9:Encoder_GetCount	1
+../My_Drivers_New/Src/my_tim1.c:76:6:Encoder_ResetCount	1
+../My_Drivers_New/Src/my_tim1.c:82:6:Encoder_SetCount	1
+../My_Drivers_New/Src/my_tim1.c:88:8:Encoder_GetDirection	3

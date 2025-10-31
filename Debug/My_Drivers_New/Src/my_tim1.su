@@ -1,0 +1,5 @@
+../My_Drivers_New/Src/my_tim1.c:21:6:Encoder_TIM1_Init	4	static
+../My_Drivers_New/Src/my_tim1.c:71:9:Encoder_GetCount	4	static
+../My_Drivers_New/Src/my_tim1.c:76:6:Encoder_ResetCount	4	static
+../My_Drivers_New/Src/my_tim1.c:82:6:Encoder_SetCount	16	static
+../My_Drivers_New/Src/my_tim1.c:88:8:Encoder_GetDirection	16	static

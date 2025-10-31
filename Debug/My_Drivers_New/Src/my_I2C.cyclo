@@ -1,0 +1,5 @@
+../My_Drivers_New/Src/my_I2C.c:8:12:wait_flag	5
+../My_Drivers_New/Src/my_I2C.c:18:6:I2C1_Init	1
+../My_Drivers_New/Src/my_I2C.c:46:6:I2C1_Write	8
+../My_Drivers_New/Src/my_I2C.c:85:5:I2C1_Probe	3
+../My_Drivers_New/Src/my_I2C.c:116:9:I2C1_Scan	5

@@ -1,0 +1,9 @@
+../Core/Src/thermo.c:25:12:temp_plausible	3
+../Core/Src/thermo.c:31:14:beta_to_celsius	2
+../Core/Src/thermo.c:40:7:Read_Sensor_FromRaw	19
+../Core/Src/thermo.c:102:7:Read_Sensor	2
+../Core/Src/thermo.c:111:5:Read_Encoder	2
+../Core/Src/thermo.c:118:7:Correct_Encoder	3
+../Core/Src/thermo.c:127:6:Hysteresis	7
+../Core/Src/thermo.c:159:6:LCD_Write	2
+../Core/Src/thermo.c:181:6:LCD_Write_Summer	1

@@ -1,0 +1,5 @@
+../My_Drivers_New/Src/my_adc.c:9:20:adc_delay_cycles	2
+../My_Drivers_New/Src/my_adc.c:31:13:ADC3_SetSampleTime	2
+../My_Drivers_New/Src/my_adc.c:47:6:ADC3_Init	9
+../My_Drivers_New/Src/my_adc.c:108:10:ADC3_Read	4
+../My_Drivers_New/Src/my_adc.c:129:10:ADC3_ReadAvg	3

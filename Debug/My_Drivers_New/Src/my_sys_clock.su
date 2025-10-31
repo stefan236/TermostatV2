@@ -1,0 +1,7 @@
+../My_Drivers_New/Src/my_sys_clock.c:21:6:My_SystemClock_Config	16	static
+../My_Drivers_New/Src/my_sys_clock.c:71:6:SysTick_Handler	4	static
+../My_Drivers_New/Src/my_sys_clock.c:76:10:GetTick	4	static
+../My_Drivers_New/Src/my_sys_clock.c:81:6:DelayMs	24	static
+../My_Drivers_New/Src/my_sys_clock.c:87:10:Get_APB1_Frequency	4	static
+../My_Drivers_New/Src/my_sys_clock.c:88:10:Get_APB2_Frequency	4	static
+../My_Drivers_New/Src/my_sys_clock.c:89:10:Get_AHB_Frequency	4	static

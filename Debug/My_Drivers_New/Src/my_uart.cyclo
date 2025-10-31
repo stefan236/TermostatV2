@@ -1,0 +1,6 @@
+C:/Siemens_Internship/TermostatV2/My_Drivers_New/Inc/my_registers.h:301:20:NVIC_EnableIRQ	1
+C:/Siemens_Internship/TermostatV2/My_Drivers_New/Inc/my_registers.h:305:20:NVIC_SetPriority	1
+../My_Drivers_New/Src/my_uart.c:29:6:UART4_Init	1
+../My_Drivers_New/Src/my_uart.c:73:9:UART4_Available	1
+../My_Drivers_New/Src/my_uart.c:79:9:UART4_ReadByte	2
+../My_Drivers_New/Src/my_uart.c:92:6:UART4_IRQHandler	3

@@ -1,0 +1,82 @@
+
+#include "my_uart.h"
+#include "my_registers.h"
+#include <stdint.h>
+
+
+#define UART_RX_BUFFER_SIZE 16
+static volatile uint8_t  rx_buffer[UART_RX_BUFFER_SIZE];
+static volatile uint16_t rx_head = 0;
+static volatile uint16_t rx_tail = 0;
+
+
+void UART4_Init(uint32_t baudrate, uint32_t pclk)
+{
+
+    RCC_AHBENR  |= RCC_AHBENR_GPIOCEN;
+    RCC_APB1ENR |= RCC_APB1ENR_UART4EN;
+    (void)RCC_AHBENR;
+
+
+    GPIOC_MODER &= ~((3U << (10U * 2U)) | (3U << (11U * 2U)));
+    GPIOC_MODER |=  ((2U << (10U * 2U)) | (2U << (11U * 2U)));
+    GPIOC_AFRH  &= ~((0xFU << ((10U - 8U) * 4U)) | (0xFU << ((11U - 8U) * 4U)));
+    GPIOC_AFRH  |=  ((5U  << ((10U - 8U) * 4U)) | (5U  << ((11U - 8U) * 4U)));
+
+    GPIOC_PUPDR &= ~((3U << (10U * 2U)) | (3U << (11U * 2U)));
+    GPIOC_PUPDR |=  (1U << (11U * 2U));
+
+    GPIOC_OSPEEDR |= ((2U << (10U * 2U)) | (2U << (11U * 2U)));
+
+
+    UART4_BRR = (pclk + (baudrate / 2U)) / baudrate;
+
+
+    UART4_CR1 = 0U;
+    UART4_CR2 = 0U;
+
+
+
+    UART4_ISR = 0xFFFFFFFF;
+    (void)UART4_RDR;
+
+
+    UART4_CR1 = USART_CR1_TE | USART_CR1_RE | USART_CR1_RXNEIE | USART_CR1_UE;
+
+
+    NVIC_SetPriority(UART4_IRQn, 1U);
+    NVIC_EnableIRQ(UART4_IRQn);
+}
+
+
+
+uint8_t UART4_Available(void)
+{
+    return (rx_head != rx_tail);
+}
+
+
+uint8_t UART4_ReadByte(void)
+{
+    while (rx_head == rx_tail) {
+
+    }
+    uint8_t data = rx_buffer[rx_tail];
+    rx_tail = (uint16_t)((rx_tail + 1U) % UART_RX_BUFFER_SIZE);
+    return data;
+}
+
+
+void UART4_IRQHandler(void)
+{
+    if (UART4_ISR & USART_ISR_RXNE) {
+        uint8_t byte = (uint8_t)UART4_RDR;
+
+        uint16_t next_head = (uint16_t)((rx_head + 1U) % UART_RX_BUFFER_SIZE);
+        if (next_head != rx_tail) {
+            rx_buffer[rx_head] = byte;
+            rx_head = next_head;
+        }
+
+    }
+}
