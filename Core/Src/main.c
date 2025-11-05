@@ -95,10 +95,10 @@
       static char rx_temp_str[8];
       static uint8_t idx = 0;
 
-      while (UART4_Available()) {
+      while (UART4_Available()) { //if the buffer is not empty 'byte' receives data
           uint8_t byte = UART4_ReadByte();
 
-          // --- Comenzi pentru mod ---
+          //summer / normal mode
           if (byte == 'S') {
               summer_mode = 1;
               idx = 0;
@@ -110,18 +110,18 @@
               continue;
           }
 
-          // --- Dacă e mod vară, ignorăm alte caractere ---
+          // if summer mode ignore anything else than normal mode
           if (summer_mode)
               continue;
 
-          // --- Construim numărul primit ---
+          // build received number
           if ((byte >= '0' && byte <= '9') || byte == '.' || byte == '-') {
               if (idx < sizeof(rx_temp_str) - 1) {
                   rx_temp_str[idx++] = byte;
                   rx_temp_str[idx] = '\0';
               }
           }
-          // --- Final de număr: conversie în float ---
+          // number end and float
           else if (idx > 0 && (byte == '\r' || byte == '\n' || byte == ' ')) {
               Set_Temperature = atof(rx_temp_str);
               idx = 0;
@@ -153,7 +153,7 @@ int main(void)
 
   /* USER CODE BEGIN Init */
   My_SystemClock_Config();
-  __enable_irq();
+  __enable_irq(); //enable interrupts
   MY_GPIO_Init('C', 1); //red
   MY_GPIO_Init('C', 9); //green
   MY_GPIO_Init('A', 8); //blue
@@ -163,7 +163,7 @@ int main(void)
 
   ADC3_Init();
 
-  UART4_Init(115200, 18000000);
+  UART4_Init(115200, 18000000); // baudrate 115200 and clock 18MHz
 
   Encoder_TIM1_Init();
 
@@ -195,14 +195,14 @@ int main(void)
   while (1)
   {
 
-	  uint32_t now = GetTick();
+	  uint32_t now = GetTick(); // current tick
 
 	  // 20 ms: encoder read
 	  if ((now - t_enc_last) >= 20 && !summer_mode) {
 	      t_enc_last = now;
 	      int new_enc = Read_Encoder();
 
-	      // verificăm dacă s-a rotit encoderul
+
 	      if (new_enc != last_enc_value) {
 	          last_enc_value = new_enc;
 	          Set_Temperature = Correct_Encoder(new_enc);
@@ -215,15 +215,15 @@ int main(void)
 	  if ((now - t_ntc_last) >= 50) {
 	      t_ntc_last = now;
 	      uint32_t raw = ADC3_ReadAvg(8);
-	      Current_Temperature = Read_Sensor_FromRaw(raw); // vezi punctul 3
-	      // cursor_shift(0,1); type_string("B");
+	      Current_Temperature = Read_Sensor_FromRaw(raw);
+
 	  }
 
 	  // 100 ms: hysteresis
 	  if ((now - t_hys_last) >= 100 && !summer_mode) {
 	      t_hys_last = now;
 	      Hysteresis(Set_Temperature, Current_Temperature, &led_ON);
-	      // cursor_shift(0,2); type_string("C");
+
 	  }
 
 
@@ -236,7 +236,7 @@ int main(void)
          LCD_Write_Summer(Current_Temperature);
 
 	     }
-	      // cursor_shift(0,3); type_string("D");
+
 	  }
 
 	  // UART RX poll

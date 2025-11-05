@@ -2,7 +2,7 @@
 #include "my_I2C.h"
 #include "my_sys_clock.h"
 
-#define SLAVE_ADDRESS_LCD 0x27
+#define SLAVE_ADDRESS_LCD 0x27 //slave address of lcd module
 
 
 #define LCD_BL  (1U << 3)
@@ -13,7 +13,7 @@
 
 static inline void lcd_i2c_write(uint8_t b)
 {
-    I2C1_Write(SLAVE_ADDRESS_LCD, &b, 1);
+    I2C1_Write(SLAVE_ADDRESS_LCD, &b, 1); //function for lcd_write
 }
 
 

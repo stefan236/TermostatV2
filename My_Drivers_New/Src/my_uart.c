@@ -4,10 +4,10 @@
 #include <stdint.h>
 
 
-#define UART_RX_BUFFER_SIZE 16
-static volatile uint8_t  rx_buffer[UART_RX_BUFFER_SIZE];
-static volatile uint16_t rx_head = 0;
-static volatile uint16_t rx_tail = 0;
+#define UART_RX_BUFFER_SIZE 16 // receive buffer size
+static volatile uint8_t  rx_buffer[UART_RX_BUFFER_SIZE]; //receive buffer (16 elements of 8 bits)
+static volatile uint16_t rx_head = 0; // vector position for next written byte
+static volatile uint16_t rx_tail = 0; // vector position for next read byte
 
 //initialization function for UART with general attributes for custom baudrate and clock settings
 void UART4_Init(uint32_t baudrate, uint32_t pclk)
@@ -39,22 +39,22 @@ void UART4_Init(uint32_t baudrate, uint32_t pclk)
 
 
     UART4_ICR = 0xFFFFFFFF; // clear all flags
-    (void)UART4_RDR; //
+    (void)UART4_RDR; // clear RDR register
 
 
-    UART4_CR1 = USART_CR1_TE | USART_CR1_RE | USART_CR1_RXNEIE | USART_CR1_UE;
+    UART4_CR1 = USART_CR1_TE | USART_CR1_RE | USART_CR1_RXNEIE | USART_CR1_UE; /* receiver enable, transmitter enable,
+    A USART interrupt is generated whenever ORE=1 or RXNE=1 in the USART_ISR register, usart/uart enable  */
 
 
-    NVIC_SetPriority(UART4_IRQn, 1U);
-    NVIC_EnableIRQ(UART4_IRQn);
+    NVIC_SetPriority(UART4_IRQn, 1U); //set to priority 1
+    NVIC_EnableIRQ(UART4_IRQn); //enable interrupt
 }
 
 
 
 uint8_t UART4_Available(void)
 {
-    return (rx_head != rx_tail);
-}
+    return (rx_head != rx_tail); } //verifies if there is any byte in the buffer
 
 
 uint8_t UART4_ReadByte(void)
@@ -62,15 +62,15 @@ uint8_t UART4_ReadByte(void)
     while (rx_head == rx_tail) {
 
     }
-    uint8_t data = rx_buffer[rx_tail];
+    uint8_t data = rx_buffer[rx_tail]; //data receives one byte
     rx_tail = (uint16_t)((rx_tail + 1U) % UART_RX_BUFFER_SIZE);
     return data;
 }
 
 
-void UART4_IRQHandler(void)
+void UART4_IRQHandler(void) // TermostatV2/ Core/ Startup/ startup_stm32f303retx.s - line 202
 {
-    if (UART4_ISR & USART_ISR_RXNE) {
+    if (UART4_ISR & USART_ISR_RXNE) { //if there is data in the rdr register byte receives it
         uint8_t byte = (uint8_t)UART4_RDR;
 
         uint16_t next_head = (uint16_t)((rx_head + 1U) % UART_RX_BUFFER_SIZE);
